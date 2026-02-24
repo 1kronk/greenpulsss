@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenPuls – Ultimate Demo</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI, Arial, sans-serif;
+    background:#f4fff7;
+    color:#222;
+}
+
+/* HERO */
+header{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(135deg,#1abc9c,#27ae60);
+    color:white;
+}
+
+.logo{
+    font-size:48px;
+    font-weight:bold;
+}
+
+button{
+    margin-top:25px;
+    padding:14px 30px;
+    border-radius:30px;
+    border:none;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.primary{
+    background:white;
+    color:#27ae60;
+}
+
+/* SECTIONS */
+section{
+    padding:70px 20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+h2{text-align:center;}
+
+/* CARDS */
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    width:260px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* DASHBOARD */
+.dashboard{
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    font-size:18px;
+}
+
+/* PHONE MOCKUP */
+.phone{
+    width:260px;
+    margin:auto;
+    border:12px solid #222;
+    border-radius:30px;
+    background:white;
+    padding:15px;
+}
+
+/* AI RESULT */
+.result{
+    margin-top:15px;
+    font-weight:bold;
+    color:#27ae60;
+    text-align:center;
+}
+
+footer{
+    background:#27ae60;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🌱 GreenPuls</div>
+<p>AI Powered Smart Greenhouse Ecosystem</p>
+<button class="primary" onclick="scrollToDemo()">🚀 Launch Experience</button>
+</header>
+
+<section>
+<h2>The Problem</h2>
+<p style="text-align:center;">
+Farmers rely on guesswork, lose crops due to late disease detection,
+and waste water through inefficient irrigation systems.
+</p>
+</section>
+
+<section>
+<h2>How GreenPuls Works</h2>
+<div class="cards">
+<div class="card"><h3>👁 AI Vision</h3><p>Detects diseases instantly.</p></div>
+<div class="card"><h3>🌱 Sensors</h3><p>Monitor soil and climate 24/7.</p></div>
+<div class="card"><h3>💧 Smart Irrigation</h3><p>Waters only when needed.</p></div>
+</div>
+</section>
+
+<section id="demo">
+<h2>🌿 Live Dashboard</h2>
+<div class="dashboard">
+<p>Soil Moisture: <b id="moist">38%</b></p>
+<p>Temperature: 24°C</p>
+<p>Humidity: 61%</p>
+<p>Plant Health: Healthy 🌿</p>
+<p>Water Saved Today: <b id="water">42</b> Liters</p>
+</div>
+</section>
+
+<section>
+<h2>📱 Mobile App Preview</h2>
+<div class="phone">
+<p><b>GreenPuls App</b></p>
+<p>Moisture: Optimal ✅</p>
+<p>Irrigation: Cancelled</p>
+<p>Weather: Rain Expected</p>
+</div>
+</section>
+
+<section>
+<h2>🤖 AI Disease Detection (Demo)</h2>
+<p style="text-align:center;">Upload a leaf image:</p>
+<div style="text-align:center;">
+<input type="file" onchange="analyzeImage()">
+<div id="aiResult" class="result"></div>
+</div>
+</section>
+
+<section>
+<h2>🎤 Voice Assistant</h2>
+<p style="text-align:center;">
+Farmer: “GreenPuls, does my greenhouse need water?”<br>
+AI: “No irrigation needed. Rain expected in 1 hour.”
+</p>
+</section>
+
+<footer>
+<p><b>Localized AI • Sustainable Future • Built for Central Asia</b></p>
+</footer>
+
+<script>
+function scrollToDemo(){
+    document.getElementById("demo").scrollIntoView({behavior:"smooth"});
+}
+
+// Fake live updating numbers
+setInterval(()=>{
+    let moisture = document.getElementById("moist");
+    let water = document.getElementById("water");
+    moisture.innerText = (35 + Math.floor(Math.random()*6)) + "%";
+    water.innerText = 40 + Math.floor(Math.random()*10);
+},3000);
+
+// Fake AI analysis
+function analyzeImage(){
+    document.getElementById("aiResult").innerText =
+    "AI Result: Early fungal infection detected. Recommended action: Reduce humidity.";
+}
+</script>
+
+</body>
+</html>
